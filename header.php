@@ -183,7 +183,7 @@ $mat_i_ig     = ! empty( $mat_i_global['instagram_url'] ) ? $mat_i_global['insta
 				<a href="<?php echo esc_url( home_url( '/#programs' ) ); ?>" class="nav-link-btn">Academics</a>
 			</div>
 			<div class="nav-link-item">
-				<a href="#enroll" class="nav-link-btn open-beef-btn">Admissions</a>
+				<a href="<?php echo esc_url( home_url( '/admissions/' ) ); ?>" class="nav-link-btn">Admissions</a>
 			</div>
 			<div class="nav-link-item">
 				<a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="nav-link-btn">Services</a>
@@ -289,6 +289,7 @@ $mat_i_ig     = ! empty( $mat_i_global['instagram_url'] ) ? $mat_i_global['insta
 
 		<a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" style="display: block; padding: 10px; font-weight: 500; color: #102A57; text-decoration: none;">School Services</a>
 		<a href="<?php echo esc_url( home_url( '/#programs' ) ); ?>" style="display: block; padding: 10px; font-weight: 500; color: #102A57; text-decoration: none;">Academic Programs</a>
+		<a href="<?php echo esc_url( home_url( '/admissions/' ) ); ?>" style="display: block; padding: 10px; font-weight: 500; color: #102A57; text-decoration: none;">Admissions</a>
 		<a href="<?php echo esc_url( home_url( '/#news' ) ); ?>" style="display: block; padding: 10px; font-weight: 500; color: #102A57; text-decoration: none;">News & Updates</a>
 		<a href="<?php echo esc_url( home_url( '/organigram/' ) ); ?>" style="display: block; padding: 10px; font-weight: 500; color: #102A57; text-decoration: none;">Organigram</a>
 

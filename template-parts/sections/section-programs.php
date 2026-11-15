@@ -21,7 +21,7 @@
 		<div class="program-card-item" data-strand="academic" role="button" tabindex="0">
 			<div class="program-col-accent-bar" aria-hidden="true"></div>
 			<div class="program-img-wrap">
-				<img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&h=800&fit=crop&auto=format" alt="Academic Track Senior High School" loading="lazy">
+				<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/gallery/901975661_3105931979749970_3481659663469201980_n-academics.jpg' ); ?>" alt="Academic Track Senior High School" width="2048" height="1536" style="object-position: center 60%;" loading="lazy">
 				<div class="program-img-overlay"></div>
 			</div>
 			<div class="program-card-body">
@@ -40,7 +40,7 @@
 		<div class="program-card-item" data-strand="techpro" role="button" tabindex="0">
 			<div class="program-col-accent-bar" aria-hidden="true"></div>
 			<div class="program-img-wrap">
-				<img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1200&h=800&fit=crop&auto=format" alt="Tech-Pro Track Technical Workshop" loading="lazy">
+				<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/gallery/903375128_1445388764474387_6893110152874228984_n-techpro.jpg' ); ?>" alt="Tech-Pro Track Technical Workshop" width="1536" height="2048" style="object-position: center 38%;" loading="lazy">
 				<div class="program-img-overlay"></div>
 			</div>
 			<div class="program-card-body">

@@ -7,14 +7,21 @@
 
 ?>
 <?php
-$mat_i_global  = get_option( 'mat_i_global_settings', array() );
-$mat_i_phone   = ! empty( $mat_i_global['phone'] ) ? $mat_i_global['phone'] : '09606255099';
-$mat_i_email   = ! empty( $mat_i_global['email'] ) ? $mat_i_global['email'] : 'mat-i.nhs@deped.gov.ph';
-$mat_i_hours   = ! empty( $mat_i_global['office_hours'] ) ? $mat_i_global['office_hours'] : 'Monday–Friday: 8:00 AM – 5:00 PM';
-$mat_i_address = ! empty( $mat_i_global['campus_address'] ) ? $mat_i_global['campus_address'] : 'Mat-I, Claveria, Misamis Oriental, 9004 Philippines';
-$mat_i_about   = ! empty( $mat_i_global['footer_about'] ) ? $mat_i_global['footer_about'] : 'Providing holistic secondary education to empower young minds towards academic competence, moral integrity, and community empowerment.';
-$mat_i_map_url = ! empty( $mat_i_global['map_embed_url'] ) ? $mat_i_global['map_embed_url'] : 'https://maps.google.com/maps?q=Mat-i%20National%20High%20School&t=&z=15&ie=UTF8&iwloc=&output=embed';
-$mat_i_copy    = ! empty( $mat_i_global['copyright_text'] ) ? $mat_i_global['copyright_text'] : '© ' . gmdate( 'Y' ) . ' MAT-I National High School. All Rights Reserved.';
+global $template;
+$mat_i_tpl         = isset( $template ) ? basename( $template ) : '';
+$mat_i_show_footer = isset( $args['show_footer'] )
+	? (bool) $args['show_footer']
+	: ( in_array( $mat_i_tpl, array( 'front-page.php', 'home.php' ), true ) || ( is_front_page() && is_home() && empty( get_query_var( 'mat_i_page' ) ) ) );
+
+if ( $mat_i_show_footer ) :
+	$mat_i_global  = get_option( 'mat_i_global_settings', array() );
+	$mat_i_phone   = ! empty( $mat_i_global['phone'] ) ? $mat_i_global['phone'] : '09606255099';
+	$mat_i_email   = ! empty( $mat_i_global['email'] ) ? $mat_i_global['email'] : 'mat-i.nhs@deped.gov.ph';
+	$mat_i_hours   = ! empty( $mat_i_global['office_hours'] ) ? $mat_i_global['office_hours'] : 'Monday–Friday: 8:00 AM – 5:00 PM';
+	$mat_i_address = ! empty( $mat_i_global['campus_address'] ) ? $mat_i_global['campus_address'] : 'Mat-I, Claveria, Misamis Oriental, 9004 Philippines';
+	$mat_i_about   = ! empty( $mat_i_global['footer_about'] ) ? $mat_i_global['footer_about'] : 'Providing holistic secondary education to empower young minds towards academic competence, moral integrity, and community empowerment.';
+	$mat_i_map_url = ! empty( $mat_i_global['map_embed_url'] ) ? $mat_i_global['map_embed_url'] : 'https://maps.google.com/maps?q=Mat-i%20National%20High%20School&t=&z=15&ie=UTF8&iwloc=&output=embed';
+	$mat_i_copy    = ! empty( $mat_i_global['copyright_text'] ) ? $mat_i_global['copyright_text'] : '© ' . gmdate( 'Y' ) . ' MAT-I National High School. All Rights Reserved.';
 ?>
 <!-- SECTION 12 — FOOTER -->
 <footer id="contact" class="footer-light-bg">
@@ -22,8 +29,10 @@ $mat_i_copy    = ! empty( $mat_i_global['copyright_text'] ) ? $mat_i_global['cop
 		<div class="footer-4col-grid">
 			<!-- Col 1 – Brand & Logo -->	
 			<div>
-				<div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem;">
-					<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/Mat-i-logo.png' ); ?>" alt="MAT-I National High School Logo" style="width: 75px; height: 75px; object-fit: contain; flex-shrink: 0;">
+				<div style="display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1rem;">
+					<div class="footer-brand-logo-wrap">
+						<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/Mat-i-logo.png' ); ?>" alt="MAT-I National High School Logo" width="519" height="480">
+					</div>
 					<div>
 						<div style="font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; color: #102A57; line-height: 1.25;">MAT-I National High School</div>
 						<div style="font-size: 11px; font-weight: 700; color: #FF851A; margin-top: 2px;">Department of Education</div>
@@ -132,6 +141,7 @@ $mat_i_copy    = ! empty( $mat_i_global['copyright_text'] ) ? $mat_i_global['cop
 		</div>
 	</div>
 </footer>
+<?php endif; ?>
 
 <!-- FLOATING ACTION BUTTONS -->
 <div class="floating-actions-wrap">

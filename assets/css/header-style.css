@@ -6,12 +6,41 @@
   display: none !important;
 }
 
-/* ENTIRE SITE HEADER WRAPPER (Normal document flow) */
+/* ENTIRE SITE HEADER WRAPPER (Sticky over page scroll; utility bar scrolls away on desktop) */
 .site-header-wrapper {
-  position: relative;
+  position: sticky;
+  top: 0;
   width: 100%;
   z-index: 1000;
   background-color: #FFFFFF;
+}
+
+@media (min-width: 1024px) {
+  .site-header-wrapper {
+    top: -38px;
+  }
+
+  body.admin-bar .site-header-wrapper {
+    top: -6px;
+  }
+}
+
+@media screen and (min-width: 783px) and (max-width: 1023px) {
+  body.admin-bar .site-header-wrapper {
+    top: 32px;
+  }
+}
+
+@media screen and (min-width: 601px) and (max-width: 782px) {
+  body.admin-bar .site-header-wrapper {
+    top: 46px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  body.admin-bar .site-header-wrapper {
+    top: 0;
+  }
 }
 
 /* TOP UTILITY & INFO BAR (Solid Navy, St. Rita Institutional Style) */
@@ -208,31 +237,13 @@
 
 /* MAIN NAVIGATION (Solid White with Amber Accent & Sticky Behavior) */
 .sticky-nav {
-  position: sticky;
-  top: 0;
+  position: relative;
   width: 100%;
   z-index: 1001;
   background-color: #FFFFFF !important;
   border-bottom: 2px solid #FF851A !important;
   box-shadow: 0 2px 8px rgba(16, 42, 87, 0.06) !important;
   transition: box-shadow var(--transition-normal, 0.25s ease);
-}
-
-/* Offset sticky navbar when WordPress Admin Bar is present */
-body.admin-bar .sticky-nav {
-  top: 32px;
-}
-
-@media screen and (min-width: 601px) and (max-width: 782px) {
-  body.admin-bar .sticky-nav {
-    top: 46px;
-  }
-}
-
-@media screen and (max-width: 600px) {
-  body.admin-bar .sticky-nav {
-    top: 0;
-  }
 }
 
 .sticky-nav.scrolled {

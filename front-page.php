@@ -36,4 +36,4 @@ get_header();
 </main><!-- #main -->
 
 <?php
-get_footer();
+get_footer( null, array( 'show_footer' => true ) );

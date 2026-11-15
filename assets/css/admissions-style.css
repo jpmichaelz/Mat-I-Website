@@ -1,0 +1,686 @@
+/* ==========================================================================
+   MAT-I ADMISSIONS & ENROLLMENT PAGE STYLES
+   ========================================================================== */
+
+.admissions-page-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 1. HERO BANNER (Matches History & Services Inner Page System) */
+.admissions-hero-section {
+  position: relative;
+  background: linear-gradient(135deg, #0A1B36 0%, #102A57 55%, #183B70 100%);
+  padding: 2.75rem 0 2.5rem;
+  overflow: hidden;
+  color: #FFFFFF;
+}
+
+.admissions-hero-grid-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+.admissions-hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.admissions-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.68);
+  margin-bottom: 1rem;
+}
+
+.admissions-breadcrumbs a {
+  color: rgba(255, 255, 255, 0.84);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.admissions-breadcrumbs a:hover {
+  color: #FF851A;
+}
+
+.admissions-breadcrumbs .active-crumb {
+  color: #FF851A;
+  font-weight: 600;
+}
+
+.admissions-hero-top-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.admissions-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: rgba(255, 133, 26, 0.16);
+  border: 1px solid rgba(255, 133, 26, 0.35);
+  color: #FDBA74;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.admissions-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3DBE63;
+  box-shadow: 0 0 0 3px rgba(61, 190, 99, 0.22);
+}
+
+.admissions-hero-title {
+  font-family: var(--font-heading, 'Poppins', sans-serif);
+  font-size: clamp(24px, 3.3vw, 38px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  max-width: 780px;
+  margin-bottom: 0.75rem;
+}
+
+.admissions-hero-lead {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.65;
+  max-width: 66ch;
+  margin: 0 0 1.5rem 0;
+}
+
+.admissions-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.btn-adm-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: #FF851A;
+  border: 1px solid #FF851A;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(255, 133, 26, 0.28);
+}
+
+.btn-adm-primary:hover {
+  background: #E06F0B;
+  border-color: #E06F0B;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 133, 26, 0.36);
+}
+
+.btn-adm-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-adm-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.btn-adm-primary:focus-visible,
+.btn-adm-secondary:focus-visible,
+.adm-outline-link:focus-visible {
+  outline: 2px solid #FF851A;
+  outline-offset: 2px;
+}
+
+/* 2. PAGE BODY WRAPPER */
+.admissions-body-wrapper {
+  flex: 1;
+  background: var(--light-bg, #EEF2F6);
+  padding: 3rem 0 4.5rem;
+}
+
+.admissions-section-block {
+  margin-bottom: 3rem;
+}
+
+.admissions-section-block:last-child {
+  margin-bottom: 0;
+}
+
+.admissions-section-head {
+  margin-bottom: 1.5rem;
+}
+
+.admissions-eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #C25E00;
+  margin-bottom: 0.3rem;
+}
+
+.admissions-h2 {
+  font-family: var(--font-heading, 'Poppins', sans-serif);
+  font-size: clamp(20px, 2.5vw, 27px);
+  font-weight: 800;
+  color: var(--navy-primary, #102A57);
+  line-height: 1.25;
+  margin-bottom: 0.45rem;
+}
+
+.admissions-sub {
+  font-size: 14.5px;
+  color: #475569;
+  line-height: 1.65;
+  max-width: 68ch;
+}
+
+/* 3. OVERVIEW SPLIT CARD */
+.admissions-overview-card {
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.admissions-visual-panel {
+  position: relative;
+  min-height: 290px;
+  background-size: cover;
+  background-position: center;
+  background-color: #102A57;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+}
+
+.admissions-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 27, 54, 0.18) 0%, rgba(10, 27, 54, 0.88) 100%);
+}
+
+.admissions-visual-caption {
+  position: relative;
+  z-index: 2;
+  background: rgba(16, 42, 87, 0.82);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  color: #FFFFFF;
+  width: 100%;
+}
+
+.admissions-pulse-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.admissions-pulse-sub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.admissions-overview-content {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.admissions-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.admissions-meta-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+}
+
+.admissions-meta-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748B;
+  margin-bottom: 0.25rem;
+}
+
+.admissions-meta-val {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #102A57;
+  line-height: 1.4;
+}
+
+.admissions-meta-val.is-free {
+  color: #166534;
+}
+
+/* 4. 4-STEP ENROLLMENT PATHWAY */
+.enroll-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.enroll-step-item {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-top: 3px solid #102A57;
+  border-radius: 14px;
+  padding: 1.35rem 1.25rem;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.enroll-step-item:hover {
+  transform: translateY(-3px);
+  border-top-color: #FF851A;
+  box-shadow: 0 12px 26px rgba(16, 42, 87, 0.11);
+}
+
+.enroll-step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+
+.enroll-step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #102A57;
+  font-family: var(--font-heading, 'Poppins', sans-serif);
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.enroll-step-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #C25E00;
+  background: #FFF7ED;
+  border: 1px solid #FED7AA;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.enroll-step-title {
+  font-family: var(--font-heading, 'Poppins', sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: #102A57;
+  margin-bottom: 0.45rem;
+  line-height: 1.35;
+}
+
+.enroll-step-desc {
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.enroll-step-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 0.85rem;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1D4ED8;
+  text-decoration: none;
+}
+
+.enroll-step-link:hover {
+  color: #FF851A;
+}
+
+/* 5. DOCUMENT CHECKLIST & APPLICANT TRACKS */
+.admissions-checklist-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.admissions-card {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.admissions-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.admissions-card-badge {
+  display: inline-block;
+  background: #DCFCE7;
+  color: #166534;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+}
+
+.admissions-card-title {
+  font-family: var(--font-heading, 'Poppins', sans-serif);
+  font-size: 18px;
+  font-weight: 800;
+  color: #102A57;
+  line-height: 1.3;
+}
+
+.admissions-req-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.admissions-req-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+}
+
+.admissions-req-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #DCFCE7;
+  color: #166534;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.admissions-req-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0F172A;
+  line-height: 1.4;
+}
+
+.admissions-req-note {
+  font-size: 12.5px;
+  color: #64748B;
+  margin-top: 2px;
+}
+
+.admissions-track-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.admissions-track-card {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-left: 4px solid #102A57;
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.admissions-track-card.is-shs {
+  border-left-color: #FF851A;
+}
+
+.admissions-track-card.is-transferee {
+  border-left-color: #2563EB;
+}
+
+.admissions-track-title {
+  font-family: var(--font-heading, 'Poppins', sans-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: #102A57;
+  margin-bottom: 0.35rem;
+}
+
+.admissions-track-desc {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* 6. REGISTRAR ASSISTANCE BAR */
+.admissions-registrar-card {
+  background: linear-gradient(135deg, #102A57 0%, #173A72 100%);
+  border-radius: 16px;
+  padding: 2rem;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+  box-shadow: 0 12px 28px rgba(16, 42, 87, 0.18);
+}
+
+.admissions-registrar-info {
+  max-width: 620px;
+}
+
+.admissions-registrar-title {
+  font-family: var(--font-heading, 'Poppins', sans-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 0.4rem;
+}
+
+.admissions-registrar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.9rem;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.admissions-registrar-meta a {
+  color: #FDBA74;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.admissions-registrar-meta a:hover {
+  text-decoration: underline;
+}
+
+.admissions-registrar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.adm-outline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #102A57;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.adm-outline-link:hover {
+  background: #FFF7ED;
+  color: #102A57;
+  transform: translateY(-2px);
+}
+
+/* RESPONSIVE BREAKPOINTS */
+@media (max-width: 1023px) {
+  .admissions-overview-card,
+  .admissions-checklist-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .enroll-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .admissions-hero-section {
+    padding: 2rem 0 1.85rem;
+  }
+
+  .admissions-overview-content,
+  .admissions-card,
+  .admissions-registrar-card {
+    padding: 1.35rem;
+  }
+
+  .admissions-meta-grid,
+  .enroll-steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* PRINT SUPPORT (BEEF Checklist & Pathway) */
+@media print {
+  .site-header-wrapper,
+  .floating-actions-wrap,
+  .admissions-hero-actions,
+  .btn-fast-edit-section,
+  .admissions-registrar-actions {
+    display: none !important;
+  }
+
+  .admissions-hero-section {
+    background: #FFFFFF !important;
+    color: #102A57 !important;
+    padding: 0 0 1rem !important;
+    border-bottom: 2px solid #102A57;
+  }
+
+  .admissions-hero-title,
+  .admissions-hero-lead,
+  .admissions-breadcrumbs,
+  .admissions-breadcrumbs a {
+    color: #102A57 !important;
+  }
+
+  .admissions-body-wrapper {
+    background: #FFFFFF !important;
+    padding: 1.5rem 0 !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .admissions-overview-card,
+  .admissions-card,
+  .enroll-step-item,
+  .admissions-track-card,
+  .admissions-registrar-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .admissions-registrar-card {
+    background: #F8FAFC !important;
+    color: #102A57 !important;
+    border: 1px solid #CBD5E1;
+  }
+
+  .admissions-registrar-title,
+  .admissions-registrar-meta,
+  .admissions-registrar-meta a {
+    color: #102A57 !important;
+  }
+}

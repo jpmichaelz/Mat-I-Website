@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // 1.1 One-Way Scroll Reveal Observer (Smooth Scroll Down Reveal, Persistent on Scroll Up)
   const revealElements = document.querySelectorAll(
-    '.scroll-reveal, .feature-shortcut-card, .core-value-card, .service-hub-card, .program-card-item, .enroll-step-item, .institutional-links-bar, .news-card-item, .program-card, .timeline-card-box, .mv-vision-quote-card, .mv-value-card-item, .history-narrative-card, .principal-spotlight-card, .organigram-dept-card, .emblem-showcase-card, .post-card, .section-title-navy'
+    '.scroll-reveal, .feature-shortcut-card, .core-value-card, .service-hub-card, .program-card-item, .enroll-step-item, .institutional-links-bar, .news-card-item, .program-card, .mv-vision-quote-card, .mv-value-card-item, .history-narrative-card, .principal-spotlight-card, .organigram-dept-card, .emblem-showcase-card, .post-card, .section-title-navy'
   );
 
   if ('IntersectionObserver' in window && revealElements.length > 0) {
@@ -1013,5 +1013,138 @@ document.addEventListener('DOMContentLoaded', function () {
       if (fastEditModal) closeFastEditModalHandler();
     }
   });
+
+  // 7. History Page Interactive Milestone Chronicle
+  const historyTimeline = document.getElementById('historyTimeline');
+  if (historyTimeline) {
+    const timelineNodes = Array.from(historyTimeline.querySelectorAll('.timeline-node-item'));
+    const yearButtons = Array.from(document.querySelectorAll('.timeline-year-btn'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let activeId = timelineNodes[0] ? timelineNodes[0].id : '';
+    let tickPending = false;
+    let jumpLockUntil = 0;
+
+    function setActiveMilestone(targetId) {
+      if (!targetId) return;
+      activeId = targetId;
+      const activeIdx = timelineNodes.findIndex(node => node.id === targetId);
+
+      timelineNodes.forEach((node, idx) => {
+        node.classList.toggle('is-active', node.id === targetId);
+        node.classList.toggle('is-passed', activeIdx !== -1 && idx <= activeIdx);
+      });
+
+      yearButtons.forEach(btn => {
+        const isMatch = btn.dataset.target === targetId;
+        btn.classList.toggle('is-active', isMatch);
+        if (isMatch) {
+          btn.setAttribute('aria-current', 'true');
+        } else {
+          btn.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    if (reducedMotion) {
+      timelineNodes.forEach(node => node.classList.add('is-revealed'));
+    } else if ('IntersectionObserver' in window && timelineNodes.length > 0) {
+      const nodeRevealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: '0px 0px -8% 0px',
+        threshold: 0.12,
+      });
+
+      timelineNodes.forEach(node => {
+        if (!node.classList.contains('is-revealed')) {
+          nodeRevealObserver.observe(node);
+        }
+      });
+    } else {
+      timelineNodes.forEach(node => node.classList.add('is-revealed'));
+    }
+
+    function updateTimelineOnScroll() {
+      tickPending = false;
+      const rect = historyTimeline.getBoundingClientRect();
+      const focalY = window.innerHeight * 0.45;
+      const trackSpan = Math.max(rect.height - 64, 1);
+      const rawProgress = (focalY - (rect.top + 24)) / trackSpan;
+      const clampedProgress = Math.min(1, Math.max(0, rawProgress));
+      historyTimeline.style.setProperty('--timeline-progress', clampedProgress.toFixed(4));
+
+      if (timelineNodes.length === 0) return;
+
+      let currentNode = timelineNodes[0];
+      timelineNodes.forEach(node => {
+        const nodeRect = node.getBoundingClientRect();
+        if (nodeRect.top <= focalY + 24) {
+          currentNode = node;
+        }
+        if (!reducedMotion) {
+          const nodeMid = nodeRect.top + nodeRect.height * 0.5;
+          const offsetRatio = Math.max(-1, Math.min(1, (nodeMid - focalY) / Math.max(window.innerHeight, 1)));
+          node.style.setProperty('--year-shift', (offsetRatio * 7).toFixed(2) + 'px');
+        }
+      });
+
+      if (performance.now() < jumpLockUntil) return;
+
+      // Ensure final node highlights when scrolled to page bottom
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        currentNode = timelineNodes[timelineNodes.length - 1];
+      }
+
+      if (currentNode && currentNode.id !== activeId) {
+        setActiveMilestone(currentNode.id);
+      }
+    }
+
+    function requestTimelineUpdate() {
+      if (!tickPending) {
+        tickPending = true;
+        window.requestAnimationFrame(updateTimelineOnScroll);
+      }
+    }
+
+    function focusMilestone(targetNode) {
+      if (!targetNode) return;
+      targetNode.classList.add('is-revealed');
+      jumpLockUntil = performance.now() + (reducedMotion ? 0 : 650);
+      setActiveMilestone(targetNode.id);
+      targetNode.scrollIntoView({
+        behavior: reducedMotion ? 'auto' : 'smooth',
+        block: 'center',
+      });
+    }
+
+    yearButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        focusMilestone(document.getElementById(btn.dataset.target));
+      });
+    });
+
+    timelineNodes.forEach(node => {
+      const content = node.querySelector('.timeline-entry-content');
+      if (!content) return;
+      node.addEventListener('click', () => {
+        if (window.getSelection && window.getSelection().toString().length > 0) return;
+        focusMilestone(node);
+      });
+    });
+
+    const releaseJumpLock = () => { jumpLockUntil = 0; };
+    window.addEventListener('wheel', releaseJumpLock, { passive: true });
+    window.addEventListener('touchstart', releaseJumpLock, { passive: true });
+    window.addEventListener('scroll', requestTimelineUpdate, { passive: true });
+    window.addEventListener('resize', requestTimelineUpdate, { passive: true });
+    updateTimelineOnScroll();
+  }
 });
 

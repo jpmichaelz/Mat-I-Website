@@ -50,6 +50,7 @@ body {
   background-color: var(--page-bg);
   line-height: 1.55;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .container {
