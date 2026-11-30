@@ -3,10 +3,9 @@
  */
 
 document.addEventListener('DOMContentLoaded', function () {
-  // 1. Sticky Navigation Scroll Effect & Scroll-to-Top Button
+  // 1. Sticky Navigation Scroll Effect
   const siteHeader = document.getElementById('masthead') || document.querySelector('.site-header-wrapper');
   const stickyNav = document.getElementById('stickyNav') || document.querySelector('.sticky-nav');
-  const scrollTopBtn = document.querySelector('.scroll-top-btn');
 
   // Dynamic header height calculation for seamless full viewport hero banner
   function updateHeaderHeight() {
@@ -26,21 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (siteHeader) siteHeader.classList.remove('scrolled');
       if (stickyNav) stickyNav.classList.remove('scrolled');
     }
-
-    if (scrollTopBtn) {
-      if (window.scrollY > 400) {
-        scrollTopBtn.classList.add('visible');
-      } else {
-        scrollTopBtn.classList.remove('visible');
-      }
-    }
   });
-
-  if (scrollTopBtn) {
-    scrollTopBtn.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
 
   // 1.1 One-Way Scroll Reveal Observer (Smooth Scroll Down Reveal, Persistent on Scroll Up)
   const revealElements = document.querySelectorAll(
@@ -1073,9 +1058,15 @@ document.addEventListener('DOMContentLoaded', function () {
     function updateTimelineOnScroll() {
       tickPending = false;
       const rect = historyTimeline.getBoundingClientRect();
-      const focalY = window.innerHeight * 0.45;
-      const trackSpan = Math.max(rect.height - 64, 1);
-      const rawProgress = (focalY - (rect.top + 24)) / trackSpan;
+      const scrollY = window.scrollY;
+      const maxScrollY = Math.max(document.documentElement.scrollHeight - window.innerHeight, 0);
+      const firstSticky = historyTimeline.querySelector('.timeline-node-sticky');
+      const stickyTop = firstSticky ? parseFloat(window.getComputedStyle(firstSticky).top) : NaN;
+      const focalY = Number.isFinite(stickyTop) ? stickyTop + 24 : window.innerHeight * 0.28 + 24;
+      const startScroll = rect.top + scrollY + 24 - focalY;
+      const idealEndScroll = rect.bottom + scrollY - 40 - focalY;
+      const endScroll = Math.max(startScroll + 1, Math.min(idealEndScroll, maxScrollY));
+      const rawProgress = (scrollY - startScroll) / (endScroll - startScroll);
       const clampedProgress = Math.min(1, Math.max(0, rawProgress));
       historyTimeline.style.setProperty('--timeline-progress', clampedProgress.toFixed(4));
 
@@ -1087,21 +1078,17 @@ document.addEventListener('DOMContentLoaded', function () {
         if (nodeRect.top <= focalY + 24) {
           currentNode = node;
         }
-        if (!reducedMotion) {
-          const nodeMid = nodeRect.top + nodeRect.height * 0.5;
-          const offsetRatio = Math.max(-1, Math.min(1, (nodeMid - focalY) / Math.max(window.innerHeight, 1)));
-          node.style.setProperty('--year-shift', (offsetRatio * 7).toFixed(2) + 'px');
-        }
       });
 
       if (performance.now() < jumpLockUntil) return;
 
       // Ensure final node highlights when scrolled to page bottom
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+      if (scrollY >= maxScrollY - 40) {
         currentNode = timelineNodes[timelineNodes.length - 1];
       }
 
       if (currentNode && currentNode.id !== activeId) {
+        currentNode.classList.add('is-revealed');
         setActiveMilestone(currentNode.id);
       }
     }
@@ -1120,7 +1107,7 @@ document.addEventListener('DOMContentLoaded', function () {
       setActiveMilestone(targetNode.id);
       targetNode.scrollIntoView({
         behavior: reducedMotion ? 'auto' : 'smooth',
-        block: 'center',
+        block: 'start',
       });
     }
 

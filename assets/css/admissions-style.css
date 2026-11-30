@@ -632,7 +632,6 @@
 /* PRINT SUPPORT (BEEF Checklist & Pathway) */
 @media print {
   .site-header-wrapper,
-  .floating-actions-wrap,
   .admissions-hero-actions,
   .btn-fast-edit-section,
   .admissions-registrar-actions {

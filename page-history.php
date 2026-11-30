@@ -120,14 +120,16 @@ $milestones = array(
 								class="timeline-node-item<?php echo 0 === $idx ? ' is-active is-passed is-revealed' : ''; ?>"
 								data-year="<?php echo esc_attr( $item['year'] ); ?>"
 							>
-								<span class="timeline-marker-pin" aria-hidden="true"></span>
-								<article class="timeline-entry-content">
-									<div class="timeline-year-col">
-										<time class="timeline-year"><?php echo esc_html( $item['year'] ); ?></time>
-									</div>
-									<h3 class="timeline-card-heading"><?php echo esc_html( $item['title'] ); ?></h3>
-									<p class="timeline-card-text"><?php echo esc_html( $item['summary'] ); ?></p>
-								</article>
+								<div class="timeline-node-sticky">
+									<span class="timeline-marker-pin" aria-hidden="true"></span>
+									<article class="timeline-entry-content">
+										<div class="timeline-year-col">
+											<time class="timeline-year"><?php echo esc_html( $item['year'] ); ?></time>
+										</div>
+										<h3 class="timeline-card-heading"><?php echo esc_html( $item['title'] ); ?></h3>
+										<p class="timeline-card-text"><?php echo esc_html( $item['summary'] ); ?></p>
+									</article>
+								</div>
 							</li>
 						<?php endforeach; ?>
 					</ol>

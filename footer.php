@@ -143,15 +143,6 @@ if ( $mat_i_show_footer ) :
 </footer>
 <?php endif; ?>
 
-<!-- FLOATING ACTION BUTTONS -->
-<div class="floating-actions-wrap">
-	<!-- Scroll to Top Button -->
-	<button class="floating-btn-item scroll-top-btn" aria-label="Scroll to Top">
-		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
-		<span class="floating-tooltip">Scroll to Top</span>
-	</button>
-</div>
-
 <?php
 if ( current_user_can( 'edit_theme_options' ) ) {
 	require_once get_template_directory() . '/template-parts/cms-fast-edit-modal.php';
